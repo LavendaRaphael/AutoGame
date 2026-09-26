@@ -7,7 +7,7 @@ def juqing(hwnd, log_overlay, pic_overlay):
     pic_list = [
         {
             'pic':'InfinityNikky/pic/history_70_45_70_70.png', 
-            "picxy": (70,45), 'picwh': (70,70), 
+            "picxy": (70,45), 'picwh': (70+109-70,70+67-45),
             'actions': [
                 {'press':'F'}
             ]
@@ -24,11 +24,7 @@ def juqing(hwnd, log_overlay, pic_overlay):
             "picxy": (1330,440), 'picwh': (50,50), 
             'actions': [
                 {'sleep': 0.5},
-                {'click': ('VK_LBUTTON', (270-1330,1650-440))},
-                {'sleep': 0.5},
-                {'click': ('VK_LBUTTON', (270-1330,1650-440))},
-                {'sleep': 0.5},
-                {'click': ('VK_LBUTTON', (270-1330,1650-440))},
+                {'click': ('VK_LBUTTON', (1000-1330,1000-440))},
                 {'sleep': 0.5},
                 {'click': ('VK_LBUTTON', (270-1330,1650-440))},
             ]
@@ -38,10 +34,9 @@ def juqing(hwnd, log_overlay, pic_overlay):
             "picxy": (1530,700), 'picwh': (50+1538-1530,50+758-700), 
             'actions': [
                 {'sleep': 0.5},
-                {'click': ('VK_LBUTTON', (100,50))},
+                {'click': ('VK_LBUTTON', (1000-1530,1000-700))},
                 {'sleep': 0.5},
                 {'click': ('VK_LBUTTON', (100,50))},
-                {'sleep': 0.5},
             ]
         },
         {
@@ -49,15 +44,17 @@ def juqing(hwnd, log_overlay, pic_overlay):
             "picxy": (1680,700), 'picwh': (50,50), 
             'actions': [
                 {'sleep': 0.5},
-                {'click': ('VK_LBUTTON', (270-1530,1650-700))},
+                {'click': ('VK_LBUTTON', (1000-1530,1000-700))},
                 {'sleep': 0.5},
                 {'click': ('VK_LBUTTON', (270-1530,1650-700))},
             ]
         },
         {
             'pic':'InfinityNikky/pic/querendapei_160_1670_50_50.png', 
-            "picxy": (160,1670), 'picwh': (50,50), 
+            "picxy": (154,1634), 'picwh': (50+160-154,50+1670-1634), 
             'actions': [
+                {'sleep': 0.5},
+                {'click': ('VK_LBUTTON', (1000-160,1000-1670))},
                 {'sleep': 0.5},
                 {'click': ('VK_LBUTTON', (200,30))}
             ]
