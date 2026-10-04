@@ -1,4 +1,4 @@
-from winlib import get_window_title, LogOverlay, PicOverlay, is_key_pressed
+from winlib import get_window_title, LogOverlay, PicOverlay, is_key_pressed, check_exit
 import time
 from ctypes import windll
 import threading
@@ -23,6 +23,7 @@ logging.basicConfig(
 
 def game_script_thread(log_overlay, pic_overlay):
     while True:
+        check_exit()  # 没有匹配到游戏窗口时同样能结束程序
         hwnd, active_window = get_window_title()
         log_overlay.update(title = active_window)
         if active_window == "绝区零":
@@ -57,6 +58,13 @@ def main():
     
     log_overlay = LogOverlay(root)
     pic_overlay = PicOverlay(root)
+    
+    def poll_exit():
+        # 主线程兜底监听结束热键，任何模式下都能立即退出
+        check_exit()
+        root.after(200, poll_exit)
+    
+    poll_exit()
     
     script_thread = threading.Thread(target=game_script_thread,
                                     args=(log_overlay, pic_overlay), 

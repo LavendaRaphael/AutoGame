@@ -1,4 +1,5 @@
 import ctypes
+import os
 import time
 import tkinter as tk
 from ctypes import windll,wintypes,create_unicode_buffer,byref, c_ubyte
@@ -10,6 +11,26 @@ from datetime import datetime
 from rapidocr_onnxruntime import RapidOCR
 
 ocr_engine = RapidOCR()
+
+# 结束程序的热键，改键只需修改这里（例如 'VK_F12'）
+EXIT_KEY = '\\'
+
+
+def _key_down(keyname):
+    vk_code = vk_codes(keyname)
+    return bool(windll.user32.GetAsyncKeyState(vk_code) & 0x8000)
+
+
+def request_exit(reason=None):
+    # 立即结束整个程序，可从任意线程调用
+    logging.info(f'退出程序 [{reason if reason else ""}]')
+    os._exit(0)
+
+
+def check_exit():
+    # 检测结束热键，按下即结束程序
+    if _key_down(EXIT_KEY):
+        request_exit(f'{EXIT_KEY} 按下')
 
 def capture_mode(hwnd, log_overlay):
 
@@ -250,8 +271,9 @@ def get_window_title(hwnd=None):
     return hwnd, buffer.value
 
 def is_key_pressed(keyname):
-    vk_code = vk_codes(keyname)
-    return bool(windll.user32.GetAsyncKeyState(vk_code) & 0x8000)
+    # 任何按键检测处都会顺带检查结束热键，保证所有模式内都能退出
+    check_exit()
+    return _key_down(keyname)
 
 # 根据系统架构定义 ULONG_PTR
 if ctypes.sizeof(ctypes.c_void_p) == 8:
@@ -380,6 +402,7 @@ class LogOverlay:
         self.mode = '启动'
         self.text = ''
         self.timestamp = ""
+        self.exit_hint = f"{EXIT_KEY} 结束程序"
         self.update()
 
     def update(self, title = None, mode = None, text = None):
@@ -391,7 +414,7 @@ class LogOverlay:
             if self.text != text:
                 self.text = text
                 self.timestamp = datetime.now().strftime("%H:%M:%S")
-        display_text = f"{self.title}\n{self.mode}\n{self.timestamp} {self.text}"
+        display_text = f"{self.title}   {self.exit_hint}\n{self.mode}\n{self.timestamp} {self.text}"
         if self.display_text != display_text:
             self.label.config(text=display_text)
             self.root.update()
@@ -592,7 +615,7 @@ def vk_codes(name):
         'VK_OEM_2': 0xBF,
         'VK_OEM_3': 0xC0,
         'VK_OEM_4': 0xDB, '[': 0xDB,
-        'VK_OEM_5': 0xDC,
+        'VK_OEM_5': 0xDC, '\\': 0xDC,
         'VK_OEM_6': 0xDD, ']': 0xDD,
         'VK_OEM_7': 0xDE,
         'VK_OEM_8': 0xDF,

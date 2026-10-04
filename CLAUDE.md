@@ -68,6 +68,7 @@ Each `pic_list` entry:
 | `;` | Start story/剧情 mode              |
 | `[` | Enter capture/screenshot mode      |
 | `]` | Exit current mode                  |
+| `\` | End the whole program (works in every mode; key set by `EXIT_KEY` in `winlib.py`) |
 | `,` | Start rush/farm mode (FGO only)    |
 | `1` | Select Reverse1999 (MuMu emulator) |
 | `2` | Select FGO (MuMu emulator)         |
