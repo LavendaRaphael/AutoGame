@@ -8,9 +8,10 @@ import logging
 from InfinityNikky.InfinityNikky import Nikky
 from ZZZ.ZZZ import ZZZ
 from StarRail.StarRail import StarRail
-from Reverse1999.Reverse1999 import Reverse1999
-from FGO.FGO import FGO
-from EndField.EndField import EndField
+from PetitPlanet.PetitPlanet import PetitPlanet
+#from Reverse1999.Reverse1999 import Reverse1999
+#from FGO.FGO import FGO
+#from EndField.EndField import EndField
 
 # 配置日志记录
 logging.basicConfig(
@@ -32,6 +33,8 @@ def game_script_thread(log_overlay, pic_overlay):
             Nikky(hwnd, log_overlay, pic_overlay)
         elif active_window == "崩坏：星穹铁道":
             StarRail(hwnd, log_overlay, pic_overlay)
+        elif active_window == "星布谷地":
+            PetitPlanet(hwnd, log_overlay, pic_overlay)
         elif active_window == "MuMu安卓设备":
             log_overlay.update(title = "MuMu安卓设备: 1 重返未来 2 FGO")
             if is_key_pressed("1"):

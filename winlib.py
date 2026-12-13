@@ -344,7 +344,7 @@ def press_key(keyname):
     input_struct.ki.dwFlags = KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP
     windll.user32.SendInput(1, ctypes.byref(input_struct), ctypes.sizeof(input_struct))
 
-def click_mouse(button, position=None):
+def click_mouse(button, position=None, downup="downup"):
     
     if position is not None:
         windll.user32.SetCursorPos(position[0], position[1])
@@ -375,10 +375,13 @@ def click_mouse(button, position=None):
         time=0,
         dwExtraInfo=0
     )
-    windll.user32.SendInput(1, ctypes.byref(input_struct), ctypes.sizeof(input_struct))
-    time.sleep(0.05)  # 保持按下状态
-    input_struct.mi.dwFlags = flags[1]
-    windll.user32.SendInput(1, ctypes.byref(input_struct), ctypes.sizeof(input_struct))
+    if 'down' in downup:
+        windll.user32.SendInput(1, ctypes.byref(input_struct), ctypes.sizeof(input_struct))
+    if 'downup' in downup:
+        time.sleep(0.05)  # 保持按下状态
+    if 'up' in downup:
+        input_struct.mi.dwFlags = flags[1]
+        windll.user32.SendInput(1, ctypes.byref(input_struct), ctypes.sizeof(input_struct))
 
 class LogOverlay:
     def __init__(self, master):
